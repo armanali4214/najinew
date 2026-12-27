@@ -12,7 +12,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.view.Gravity;
 import android.view.View;
-import android.view.inputmethod.InputType;
+import android.text.InputType;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 
