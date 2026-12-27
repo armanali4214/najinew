@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#d92f3b"><title>ناجی | Naji</title>
+  <link rel="stylesheet" href="/static/css/style.css?v=0.4">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">N</span><span>ناجی</span></a>
+    <div class="top-actions"><span class="connection"><i></i> آنلاین</span><button class="icon-btn" id="refreshBtn" title="تازه‌سازی">↻</button></div>
+  </header>
+  <nav class="tabs">
+    <button class="tab active" data-page="home"><span>⌂</span> خانه</button>
+    <button class="tab" data-page="chats"><span>▤</span> گفتگو</button>
+    <button class="tab disabled" title="به‌زودی"><span>✦</span> ناجینو</button>
+  </nav>
+  <main>
+    <section id="homePage" class="page active">
+      <div class="profile-card panel">
+        <button class="avatar-button" id="avatarEdit" title="تغییر تصویر"><span id="avatarText">ن</span><small>✎</small></button>
+        <div class="identity">
+          <div class="user-id">شناسه <b id="userId">----------</b></div>
+          <button class="name-button" id="nameEdit">کاربر ناجی <span>✎</span></button>
+          <div class="balance"><strong id="balance">0</strong><span>نوبی</span></div>
+        </div>
+        <div id="plusTag" class="plus-tag hidden">PLUS</div>
+      </div>
+      <div class="quick-grid">
+        <button class="quick-card" id="storeOpen"><span class="quick-icon">▣</span><b>فروشگاه</b><small>بسته‌ها و اشتراک</small></button>
+        <button class="quick-card" id="themeOpen"><span class="quick-icon">◐</span><b>تم</b><small>شخصی‌سازی ناجی</small></button>
+        <button class="quick-card wheel-card" id="wheelButton"><span class="wheel-icon">✳</span><b>گردونه شانس</b><small id="wheelTimer">آماده استفاده</small></button>
+      </div>
+      <div class="section-heading"><div><h2>به ناجی خوش آمدی</h2><p>فضای گفتگوی تو، با سادگی و سرعت.</p></div><span class="live-pill">نسخه اولیه</span></div>
+      <div class="info-panel panel"><span class="info-icon">✦</span><div><b>همیشه در حال پیشرفت</b><p>امکانات ناجی به‌مرور کامل‌تر می‌شوند. بخش ناجینو در نسخه‌های بعدی فعال خواهد شد.</p></div></div>
+    </section>
+
+    <section id="chatsPage" class="page">
+      <div class="chat-layout">
+        <aside class="chat-sidebar panel">
+          <div class="chat-head"><div><h2>گفتگوها</h2><p>پیام‌ها و گروه‌های تو</p></div><button class="round-btn" id="newChatBtn" title="گفتگوی جدید">＋</button></div>
+          <label class="search-box"><span>⌕</span><input id="chatSearch" placeholder="جستجو در گفتگوها"></label>
+          <div id="chatList" class="chat-list"><div class="empty-state">هنوز گفتگویی نداری.</div></div>
+          <button class="new-chat-fab" id="newChatFab">＋ <span>گفتگوی جدید</span></button>
+        </aside>
+        <section class="conversation panel" id="conversation">
+          <div class="welcome-chat"><div class="welcome-symbol">N</div><h2>گفتگوهای ناجی</h2><p>یک گفتگو انتخاب کن یا گفتگوی جدید بساز.</p><button class="primary-btn" id="welcomeNewChat">شروع گفتگو</button></div>
+        </section>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-backdrop hidden" id="modalBackdrop">
+  <div class="modal panel">
+    <button class="modal-close" id="modalClose">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+<div id="audioDock" class="audio-dock hidden"><span id="audioLabel">در حال پخش</span><audio id="globalAudio" controls></audio><button id="audioMute" type="button">بی‌صدا</button><button id="audioClose" type="button">×</button></div>
+<input id="profileFile" type="file" accept="image/*" hidden>
+<input id="groupAvatarFile" type="file" accept="image/*" hidden>
+<div class="toast" id="toast"></div>
+<script src="/static/js/app.js?v=0.4"></script>
+</body></html>
