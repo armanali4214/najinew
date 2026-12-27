@@ -14,11 +14,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: naji_source/android
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup JDK 17
+      - name: Setup JDK
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -30,19 +34,14 @@ jobs:
       - name: Build APK
         run: gradle --no-daemon assembleDebug
 
-      - name: Prepare APK
-        run: |
-          mkdir -p release
-          find . -path "*/build/outputs/apk/debug/*.apk" -exec cp {} release/Naji.apk \;
-
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Naji-APK
-          path: release/Naji.apk
+          path: naji_source/android/app/build/outputs/apk/debug/*.apk
 
-      - name: Publish GitHub Release
+      - name: Publish Release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: release/Naji.apk
+          files: naji_source/android/app/build/outputs/apk/debug/*.apk
